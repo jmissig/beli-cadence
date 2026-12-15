@@ -23,7 +23,7 @@ def check_label(label: str) -> None:
         raise ValueError("Invalid account label: use letters, digits, hyphens or underscores.")
 
 
-def status(root: Path, config: Path, account: str | None) -> dict:
+def read_config(config: Path, account: str | None = None) -> dict:
     if account is not None:
         check_label(account)
     try:
@@ -43,6 +43,12 @@ def status(root: Path, config: Path, account: str | None) -> dict:
     if account and labels.get(account.lower(), account) != account:
         raise ValueError("Account label case does not match the configured account.")
 
+    doc.setdefault("accounts", {})
+    return doc
+
+
+def status(root: Path, config: Path, account: str | None) -> dict:
+    accounts = read_config(config, account)["accounts"]
     rows = []
     for label in [account] if account else sorted(accounts):
         directory = root / "accounts" / label

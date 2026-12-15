@@ -6,10 +6,12 @@ work offline, even if Beli is unavailable or the session has expired.
 
 ## Project posture and current state
 
-**Early exploration.** The Python package exposes offline `source status` and
-`source inspect`. See README.md for shipped commands. Login, ingestion, and
-SQLite queries below are design constraints, not implemented workflows. Simplify freely while exploring. Once real archives or scripts depend
-on a format, plan for recovery or migration before changing it.
+**Early exploration.** The Python package supports account login, local
+session management, source status, and export inspection. See README.md for
+shipped commands and [the auth contract](docs/auth.md) for identity and
+persistence rules. Ingestion and SQLite queries are not implemented yet.
+Simplify freely while exploring. Once real archives or scripts depend on a
+format, plan for recovery or migration before changing it.
 
 Keep Beli read-only. This is not a replacement Beli app, a general restaurant
 SDK, a live MCP server, or a recommendation engine. Return facts and provenance;
@@ -46,7 +48,8 @@ leave judgment and cross-source comparisons to people and downstream tools.
   directory independent: session, raw snapshots, SQLite database, and refresh
   state. Use owner-only permissions. Keep credentials, exports, and personal
   data out of git, logs, diagnostics, and test fixtures.
-- Pass an explicit session path to the client. Prevent fallback to shared
+- Keep login in memory until identity checks pass. Use only the selected
+  account’s private session for later reads. Prevent fallback to shared
   credentials from the environment or the upstream default session. Bind the
   local label to a verified Beli user ID; reject mismatches before saving data.
   Never silently rebind an account.

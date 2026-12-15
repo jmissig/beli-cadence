@@ -2,8 +2,8 @@
 
 Inspect a local [beli-client](https://github.com/vmenon04/beli) JSON export
 without signing in to Beli. This is the first step toward an offline,
-per-account restaurant cache. The current CLI only reads files. It does not
-log in, fetch, import, or change anything in Beli.
+per-account restaurant cache. Only `auth login` contacts Beli.
+Restaurant fetching, import, and SQLite queries are not implemented yet.
 
 ## Run from source
 
@@ -18,6 +18,28 @@ uv run --locked beli-cadence source status
 The project uses Python 3.13 for development. The package requires Python
 3.11 or newer. The upstream Python distribution is pinned to `beli-client`
 0.2.0, imported as `beli`. No separate upstream CLI installation is needed.
+
+## Account sessions
+
+Local inspection does not require login. If you choose to connect an account,
+run the following in a terminal (prefix commands with `uv run --locked` when
+running from source):
+
+```sh
+beli-cadence auth login --account example
+beli-cadence auth status --account example
+beli-cadence auth status --account example --format json
+```
+
+Login uses the unofficial client and Beli's private API, not an approved
+integration. Review [Beli's terms](https://beliapp.com/terms-of-service)
+before connecting. Login asks for an email and a hidden password, checks the
+signed-in identity, and stores session tokens locally, not your password.
+Use a distinct label for each account. Status checks only local token expiry;
+it cannot tell whether Beli still accepts a session.
+
+To forget only the local session, use `beli-cadence auth clear --account example --force`.
+See [account sessions](docs/auth.md) for storage, scripting, and recovery.
 
 ## Inspect a file
 
