@@ -235,3 +235,6 @@ beli-export*
 *.db-*
 *.raw.json
 *.manifest.json
+
+# Private agent account mappings
+/skills/beli-cadence/context.local.md

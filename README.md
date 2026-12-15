@@ -169,3 +169,24 @@ or `BINDIR` as needed. Put that directory on your PATH.
 
 See the [Swarm consistency checklist](docs/swarm-cadence-consistency.md)
 for design targets beyond the current commands.
+
+## Agent skill
+
+Install the CLI first. The [skill](skills/beli-cadence/SKILL.md) is separate.
+For a private setup, create `skills/beli-cadence/context.local.md` (gitignored)
+with one owner-to-label mapping per line, e.g. `Sam → --account example`.
+Keep credentials out. Run `make install-skill` to copy both files.
+
+Alternatively, generate the destination's context without reading the private file:
+
+```sh
+make install-skill ACCOUNTS="single-account"  # sole configured account
+make install-skill ACCOUNTS="example partner" SKILL_TARGET=codex
+```
+
+Targets use the `skills/beli-cadence` directory under `OPENCLAW_HOME`
+(default `~/.openclaw`), `CODEX_HOME` (`~/.codex`) or `CLAUDE_CONFIG_DIR`
+(`~/.claude`) for `SKILL_TARGET=openclaw` (default), `codex` or `claude`.
+Set `SKILLS_DIR` to override the parent skills directory. Use a private
+destination. If its context differs, reconcile or move it aside before
+reinstalling. Labels do not connect accounts or authorize sharing.

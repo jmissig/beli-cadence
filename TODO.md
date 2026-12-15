@@ -1,11 +1,5 @@
 # beli-cadence backlog
 
-## Next: agent integration
-
-- [ ] **Agent skill.** Add `make install-skill` following the
-  [Swarm checklist](docs/swarm-cadence-consistency.md). Teach local-first
-  queries, explicit live lookups and how to compare evidence with Swarm.
-
 ## Reliability and rollout
 
 - [ ] **Live radius check.** With authorization, confirm a bounded search
