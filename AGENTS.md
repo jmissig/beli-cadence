@@ -115,6 +115,13 @@ for a particular venue. Neither workflow should require inventing activity.
 - Routine verification must not touch operator data, live accounts, installed
   tools, or scheduled jobs. Install, publish, and external writes require an
   explicit request.
-- Keep practical usage in README.md, active work in TODO.md when needed, and
+- Keep practical usage in README.md, active work in TODO.md, and
   detailed contracts in focused docs. Update tests and contracts with behavior.
   Keep this file for durable decisions, not a running implementation log.
+
+## Before every push
+
+Review TODO.md against the full outgoing change set, not just the last commit.
+Remove completed items, update partially finished work, and capture concrete
+follow-ups. Include any needed backlog edits in the same push. If the backlog
+is already current, leave it unchanged. Keep completed history in git, not here.

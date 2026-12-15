@@ -188,7 +188,7 @@ def render_cache(data: dict) -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
-        if args.command == "recs" or args.action == "recommendations":
+        if args.command == "recs" or args.action in ("recommendations", "joint"):
             from . import recs
 
             data = recs.run(app_root(os.environ), args)

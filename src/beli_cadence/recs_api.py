@@ -7,6 +7,7 @@ from beli import Beli, BeliError
 from beli._constants import DEFAULT_USER_AGENT, HOST_API, ORIGIN
 from pydantic import BaseModel, Field, StrictBool
 
+from .rec_scope import bounds, trim_radius
 from .upstream import session_owner
 
 
@@ -55,7 +56,8 @@ def request_for(owner, scope):
             "return_expected_percentiles": True,
             "allow_databusinessfloat_fallback": True,
         }
-    filters = [{"key": "CITY", "value": [scope["locality"]]}]
+    near = "near_lat" in scope
+    filters = [] if near else [{"key": "CITY", "value": [scope["locality"]]}]
     if scope["cuisine"]:
         filters.append({"key": "CUISINE", "value": [scope["cuisine"]]})
     if scope["max_price"]:
@@ -67,11 +69,11 @@ def request_for(owner, scope):
         "page": 1,
         "page_size": scope["limit"],
         "sort_method": "Score",
-        "coords": None,
-        "bounds": None,
+        "coords": f"{scope['near_lat']},{scope['near_lng']}" if near else None,
+        "bounds": bounds(scope) if near else None,
         "filters": filters,
         "for_map_view": False,
-        "location_permission_disabled": True,
+        **({} if near else {"location_permission_disabled": True}),
     }
 
 
@@ -101,7 +103,7 @@ def normalize(data, scope):
         raise ValueError
     return {
         "personalized": response.personalized,
-        "rows": rows,
+        **(trim_radius(scope, rows) if "near_lat" in scope else {"rows": rows}),
         "total_matching": response.count if area else None,
         "has_more": not response.is_last_page if area else None,
         "missing_ids": [i for i in scope.get("venue_ids", []) if i not in seen],

@@ -86,7 +86,7 @@ See [query semantics](docs/queries.md).
 
 ## Recommendations
 
-Preview a search or batch below. Add `--live` to either `recs` command to
+Preview a search or batch below. Add `--live` to a `recs` command to
 contact Beli and save a private result. Queries only read saved results.
 
 ```sh
@@ -95,6 +95,25 @@ beli-cadence recs score --account example --venue-id 123 --venue-id 456
 beli-cadence query recommendations --account example --min-score 8
 beli-cadence query recommendations --account example --batch --format json
 ```
+
+Search near a point, including venues on either side of city boundaries:
+
+```sh
+beli-cadence recs fetch --account example --near-lat 37.55 --near-lng -122.31 --radius-meters 2000
+beli-cadence query recommendations --account example --near-lat 37.55 --near-lng -122.31 --radius-meters 2000
+```
+
+Preview the budget for two separate accounts, then read a previously saved pair:
+
+```sh
+beli-cadence recs joint --account example --account partner --locality "San Mateo, CA"
+beli-cadence query joint --account example --account partner --locality "San Mateo, CA" --confirm-consent
+```
+
+Only after both owners agree, add `--confirm-consent --live` to the joint
+preview to fetch and score the combined candidates. No combined rating is computed.
+For offline scope matching, repeat the original search flags and use
+`--page-size` for a nondefault search size. A stale result does not refresh itself.
 
 See [recommendation semantics](docs/recommendations.md) for filters and
 the distinction between a prediction and a personal rating.
