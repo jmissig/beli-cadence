@@ -22,8 +22,6 @@
 
 ## Housekeeping
 
-- [ ] Install the recommendation-enabled build and verify offline lookup
-  through the installed command.
 - [ ] Review the [Swarm consistency checklist](docs/swarm-cadence-consistency.md)
   against shipped behavior and tests. Mark verified items and note intentional
   differences.
