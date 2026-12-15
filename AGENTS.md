@@ -6,9 +6,9 @@ work offline, even if Beli is unavailable or the session has expired.
 
 ## Project posture and current state
 
-**Early exploration.** The repository starts with a README and no executable,
-package, or test suite. The design below is guidance, not a list of shipped
-commands. Simplify freely while exploring. Once real archives or scripts depend
+**Early exploration.** The Python package exposes offline `source status` and
+`source inspect`. See README.md for shipped commands. Login, ingestion, and
+SQLite queries below are design constraints, not implemented workflows. Simplify freely while exploring. Once real archives or scripts depend
 on a format, plan for recovery or migration before changing it.
 
 Keep Beli read-only. This is not a replacement Beli app, a general restaurant
@@ -80,9 +80,9 @@ rebuildable from those snapshots, with explicit schemas and idempotent imports.
 
 ## Validation and project hygiene
 
-- For now, inspect `git status --short`, review new files directly, and run
-  `git diff --check` for tracked edits. Add verified build and test commands
-  here when the package exists.
+- Use `uv sync --locked`, `make check` (Ruff and pytest), and `make build`
+  (sdist and wheel). Exercise `uv run --locked beli-cadence --help` and the
+  affected commands with a temporary `BELI_CADENCE_APP_SUPPORT_DIR`.
 - Test offline with synthetic fixtures, injected clients, and temporary roots.
   Cover two accounts, wrong identities, expired sessions with ambient credentials,
   replay, reordered rankings, partial exports, and interrupted imports. Check

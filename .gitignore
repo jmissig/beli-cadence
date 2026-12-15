@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private local Beli data and development scratch space
+.tmp/
+/config.json
+/accounts/
+/data/
+/raw/
+session.json
+beli-export*
+*.sqlite*
+*.db
+*.db-*
+*.raw.json
+*.manifest.json
