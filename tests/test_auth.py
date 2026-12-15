@@ -1,17 +1,12 @@
-import base64
 import io
 import json
 import sys
 
 import httpx
 import pytest
+from conftest import token
 
 from beli_cadence.cli import main
-
-
-def token(uid, exp=4102444800):
-    payload = json.dumps({"user_id": uid, "exp": exp}).encode()
-    return "synthetic." + base64.urlsafe_b64encode(payload).decode().rstrip("=") + ".fake"
 
 
 @pytest.fixture

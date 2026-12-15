@@ -54,11 +54,14 @@ def status(root: Path, account: str | None) -> dict:
 
 
 def write_private(path: Path, data: dict) -> None:
-    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8") as tmp:
+    write_bytes(path, (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode())
+
+
+def write_bytes(path: Path, payload: bytes) -> None:
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         temp = Path(tmp.name)
         try:
-            json.dump(data, tmp, indent=2, ensure_ascii=False)
-            tmp.write("\n")
+            tmp.write(payload)
             tmp.flush()
             os.fsync(tmp.fileno())
             os.replace(temp, path)

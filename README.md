@@ -1,9 +1,8 @@
 # beli-cadence
 
-Inspect a local [beli-client](https://github.com/vmenon04/beli) JSON export
-without signing in to Beli. This is the first step toward an offline,
-per-account restaurant cache. Only `auth login` contacts Beli.
-Restaurant fetching, import, and SQLite queries are not implemented yet.
+Keep a per-account archive of Beli restaurant snapshots and inspect the
+latest venues, rankings, bookmarks and visits in SQLite. Only `auth login` and `ingest --live` contact Beli.
+Offline imports accept [beli-client](https://github.com/vmenon04/beli) JSON.
 
 ## Run from source
 
@@ -40,6 +39,50 @@ it cannot tell whether Beli still accepts a session.
 
 To forget only the local session, use `beli-cadence auth clear --account example --force`.
 See [account sessions](docs/auth.md) for storage, scripting, and recovery.
+
+## Cache a snapshot
+
+For a schema v1 cache, run `beli-cadence db migrate --account example` once.
+This works offline and requires the original snapshot archive. New databases
+start on v2. Preview a pull for a bound account without contacting Beli:
+
+```sh
+beli-cadence ingest --account example
+beli-cadence ingest --account example --category RES --category COF
+beli-cadence ingest --account example --all-categories
+```
+
+Only add `--live` to authorize a fetch. The default is restaurants only.
+Repeat `--category` to select restaurants (RES), coffee and tea (COF),
+bars (BAR), bakeries (BAK), or dessert (DES). With `--all-categories --live`
+the client discovers enabled categories on that account before fetching.
+See [snapshot scope and recovery](docs/snapshots.md).
+
+Alternatively, import an existing export. These commands are offline:
+
+```sh
+beli-cadence db import /path/to/export.json --account example
+beli-cadence db stats --account example
+beli-cadence db stats --account example --format json
+beli-cadence db import-raw --account example
+```
+
+The last command verifies and replays saved snapshots. It does not need a
+current session. All cache operations require a previously bound account.
+
+## Query offline
+
+```sh
+beli-cadence query venues --account example --locality "San Mateo" --price 2
+beli-cadence query rankings --account example --category RES --min-score 8 --limit 10
+beli-cadence query bookmarks --account example --cuisine Italian --format json
+beli-cadence query visits --account example --venue-id 123
+```
+
+Use `--near-lat 37.55 --near-lng -122.31 --radius-meters 2000` for a radius.
+Queries combine the latest observation **per category**. Stats describe only
+the newest single snapshot. Scores are personal ratings, not predictions.
+See [query semantics](docs/queries.md).
 
 ## Inspect a file
 

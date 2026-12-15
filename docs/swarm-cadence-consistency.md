@@ -124,7 +124,11 @@ upstream reports a warning. Do not copy Swarm's page sizes or polling schedule.
   Align `--date` versus `--from`/`--to` semantics where precision permits.
   Do not invent timestamps for date-only evidence.
 - [ ] Keep annotations separate from source facts if added. Leave cadence,
-  comparison, and recommendation features out until a concrete need exists.
+  and comparison features out until a concrete need exists.
+- [ ] Beli-specific: query cached personalized recommendations by area and
+  by venue, including places outside the account's own lists. Verify two
+  accounts can have different predictions for the same place, and distinguish
+  a missing score, an empty result, and an area never fetched.
 
 ## Packaging and verification
 

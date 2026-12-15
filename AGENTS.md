@@ -1,21 +1,25 @@
 # AGENTS.md — beli-cadence
 
 Build a small, local-first CLI for caching and querying a person's own Beli
-rankings, notes, visits, and Want to Try list. A question about dinner should
-work offline, even if Beli is unavailable or the session has expired.
+rankings, notes, visits, Want to Try list, and Beli's personalized restaurant
+recommendations. A question about dinner should work from cached data even
+when Beli is unavailable or the session has expired.
 
 ## Project posture and current state
 
 **Early exploration.** The Python package supports account login, local
 session management, source status, and export inspection. See README.md for
 shipped commands and [the auth contract](docs/auth.md) for identity and
-persistence rules. Ingestion and SQLite queries are not implemented yet.
+persistence rules. See [snapshots](docs/snapshots.md) before changing ingest,
+raw replay, or SQLite stats. Use [query semantics](docs/queries.md) for
+schema v2, current category selection and evidence filters.
 Simplify freely while exploring. Once real archives or scripts depend on a
 format, plan for recovery or migration before changing it.
 
 Keep Beli read-only. This is not a replacement Beli app, a general restaurant
-SDK, a live MCP server, or a recommendation engine. Return facts and provenance;
-leave judgment and cross-source comparisons to people and downstream tools.
+SDK, a live MCP server, or a homegrown recommendation engine. Query Beli's
+own predictions; leave final judgment and cross-source comparisons to people
+and downstream tools.
 
 ## Sibling and upstream
 
@@ -69,6 +73,21 @@ rebuildable from those snapshots, with explicit schemas and idempotent imports.
 - Validate before publishing a snapshot. Apply replacements transactionally.
   Report fetch time, import time, latest visit, and coverage separately.
   Don't treat a bookmark as a visit or a Beli score as a Swarm check-in.
+
+## Recommendation queries (design target, not yet implemented)
+
+Support discovery beyond the account's own lists: a venue can be recommended
+without a visit, ranking, or bookmark. Also support looking up Beli's prediction
+for a particular venue. Neither workflow should require inventing activity.
+
+- Keep venue identity separate from account-specific observations. Never merge
+  a Beli prediction, a personal rating, and the community average into one score.
+- Preserve account, venue ID, observation time, request scope (area, category,
+  filters), source ordering, and whether Beli indicated personalization. An
+  unknown or unavailable score is not zero. Never reuse another account's score.
+- Keep live discovery explicit and bounded, separate from routine history
+  ingestion. Offline queries should show scope and age, distinguishing a cache
+  miss from a search that returned no results.
 
 ## CLI conventions
 

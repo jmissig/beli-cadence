@@ -2,7 +2,8 @@
 
 ## Online boundary
 
-Only `auth login` contacts Beli. It supports email and password, not Apple
+Within auth, only `auth login` contacts Beli. See also [live ingest](snapshots.md).
+Login supports email and password, not Apple
 or Google sign-in. It sends one login request and, on success, reads the
 signed-in user. There is no restaurant fetch, automatic retry, host discovery,
 or automatic fallback to credentials in the environment. An HTTP failure

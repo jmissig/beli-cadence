@@ -1,3 +1,5 @@
+import base64
+import json
 import socket
 
 import pytest
@@ -13,3 +15,8 @@ def isolate(tmp_path, monkeypatch):
 
     monkeypatch.setattr(socket.socket, "connect", reject)
     monkeypatch.setattr(socket, "getaddrinfo", reject)
+
+
+def token(uid, exp=4102444800):
+    payload = json.dumps({"user_id": uid, "exp": exp}).encode()
+    return "synthetic." + base64.urlsafe_b64encode(payload).decode().rstrip("=") + ".fake"
