@@ -16,6 +16,9 @@ VIEWS = {
 def add_queries(commands):
     parser = commands.add_parser("query", help="Read the local cache, never the network.")
     verbs = parser.add_subparsers(dest="action", required=True)
+    from .recs import add_query
+
+    add_query(verbs)
     for verb, help_text in VIEWS.items():
         sub = verbs.add_parser(verb, help=help_text, description=help_text)
         sub.add_argument("--account")

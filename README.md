@@ -1,7 +1,7 @@
 # beli-cadence
 
 Keep a per-account archive of Beli restaurant snapshots and inspect the
-latest venues, rankings, bookmarks and visits in SQLite. Only `auth login` and `ingest --live` contact Beli.
+latest venues, rankings, bookmarks and visits in SQLite. Only `auth login` and explicit `--live` operations contact Beli.
 Offline imports accept [beli-client](https://github.com/vmenon04/beli) JSON.
 
 ## Run from source
@@ -83,6 +83,21 @@ Use `--near-lat 37.55 --near-lng -122.31 --radius-meters 2000` for a radius.
 Queries combine the latest observation **per category**. Stats describe only
 the newest single snapshot. Scores are personal ratings, not predictions.
 See [query semantics](docs/queries.md).
+
+## Recommendations
+
+Preview a search or batch below. Add `--live` to either `recs` command to
+contact Beli and save a private result. Queries only read saved results.
+
+```sh
+beli-cadence recs fetch --account example --locality "San Mateo, CA" --limit 20
+beli-cadence recs score --account example --venue-id 123 --venue-id 456
+beli-cadence query recommendations --account example --min-score 8
+beli-cadence query recommendations --account example --batch --format json
+```
+
+See [recommendation semantics](docs/recommendations.md) for filters and
+the distinction between a prediction and a personal rating.
 
 ## Inspect a file
 

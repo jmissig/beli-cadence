@@ -74,7 +74,10 @@ rebuildable from those snapshots, with explicit schemas and idempotent imports.
   Report fetch time, import time, latest visit, and coverage separately.
   Don't treat a bookmark as a visit or a Beli score as a Swarm check-in.
 
-## Recommendation queries (design target, not yet implemented)
+## Recommendation queries
+
+See [recommendation semantics](docs/recommendations.md) for the two fixed
+read operations, cache selection, and score interpretation.
 
 Support discovery beyond the account's own lists: a venue can be recommended
 without a visit, ranking, or bookmark. Also support looking up Beli's prediction

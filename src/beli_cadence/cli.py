@@ -17,7 +17,7 @@ from .source import app_root, status
 def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(
         prog="beli-cadence",
-        description="Cache Beli data locally. Only auth login and ingest --live go online.",
+        description="Cache Beli data locally. Only auth login and --live commands go online.",
     )
     cli.add_argument("--version", action="version", version="%(prog)s " + version("beli-cadence"))
     commands = cli.add_subparsers(dest="command", required=True)
@@ -31,7 +31,9 @@ def parser() -> argparse.ArgumentParser:
     )
     inspect.add_argument("file", type=Path, help="Path to a beli-export/1 JSON file.")
     from .query import add_queries
+    from .recs import add_commands
 
+    add_commands(commands)
     add_queries(commands)
     auth = commands.add_parser("auth", help="Manage per-account Beli sessions.")
     verbs = auth.add_subparsers(dest="action", required=True)
@@ -186,7 +188,12 @@ def render_cache(data: dict) -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
-        if args.command == "query":
+        if args.command == "recs" or args.action == "recommendations":
+            from . import recs
+
+            data = recs.run(app_root(os.environ), args)
+            render = recs.render
+        elif args.command == "query":
             from .query import query, render_query
 
             data = query(app_root(os.environ), args)
