@@ -129,6 +129,7 @@ def fake(account, monkeypatch):
 
 
 LIVE = ["ingest", "--account", "a", "--live"]
+RESTAURANTS = [*LIVE, "--category", "RES"]
 
 
 @pytest.mark.parametrize("refresh", [True, False])
@@ -137,7 +138,7 @@ def test_capture(account, fake, capsys, refresh):
         (account / "session.json").write_text(
             json.dumps({"access": token("one", 1), "refresh": token("one")})
         )
-    assert main(LIVE) == 0
+    assert main(RESTAURANTS) == 0
     assert fake["calls"] == (["POST"] if refresh else []) + ["GET"] * 4
     assert "private" not in capsys.readouterr().out.lower()
     row = stats(capsys)
@@ -161,7 +162,7 @@ def test_stop_on_failure(account, tmp_path, fake, capsys, index, value):
     assert main(sample(tmp_path / "in.json")) == 0
     before = stats(capsys)
     fake["responses"][index] = value
-    assert main(LIVE) == 1
+    assert main(RESTAURANTS) == 1
     assert "private" not in capsys.readouterr().err
     assert fake["calls"] == ["GET"] * (index + 1)
     assert stats(capsys) == before
@@ -354,7 +355,7 @@ def test_migration_rollback(account, tmp_path, capsys):
 
 
 def test_selective_refresh(account, fake, capsys):
-    assert main(LIVE) == 0
+    assert main(RESTAURANTS) == 0
     fake["responses"] = [
         {"id": "one"},
         [],
@@ -373,11 +374,15 @@ def test_selective_refresh(account, fake, capsys):
     assert result["scopes"][0]["category"] == "COF"
 
 
-@pytest.mark.parametrize("discover", [False, True])
-def test_multicategory(account, fake, capsys, discover):
-    flags = ["--all-categories"] if discover else ["--category", "RES", "--category", "BAR"]
+@pytest.mark.parametrize(
+    "flags,discover",
+    [([], True), (["--all-categories"], True), (["--category", "RES", "--category", "BAR"], False)],
+)
+def test_multicategory(account, fake, capsys, flags, discover):
     assert main(["ingest", "--account", "a", *flags, "--format", "json"]) == 0
-    assert json.loads(capsys.readouterr().out)["max_reads"] == (13 if discover else 6)
+    preview = json.loads(capsys.readouterr().out)
+    assert preview["scope"] == ("all enabled" if discover else ["RES", "BAR"])
+    assert preview["max_reads"] == (13 if discover else 6)
     assert not fake["calls"]
     replies = fake["responses"]
     replies.insert(2, [{"id": 3, "category": "BAR", "business": {"id": 4, "name": "Test Bar"}}])
@@ -390,8 +395,9 @@ def test_multicategory(account, fake, capsys, discover):
     assert query(capsys, "rankings", "--category", "BAR")["rows"][0]["name"] == "Test Bar"
 
 
-def test_discovery_failure(account, fake):
+@pytest.mark.parametrize("flags", [[], ["--all-categories"]])
+def test_discovery_failure(account, fake, flags):
     fake["responses"] = [{"id": "one"}, {"categories": []}]
-    assert main([*LIVE, "--all-categories"]) == 1
+    assert main([*LIVE, *flags]) == 1
     assert len(fake["calls"]) == 2
     assert not (account / "raw").exists()

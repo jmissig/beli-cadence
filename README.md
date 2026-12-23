@@ -48,14 +48,14 @@ start on v2. Preview a pull for a bound account without contacting Beli:
 
 ```sh
 beli-cadence ingest --account example
+beli-cadence ingest --account example --category RES
 beli-cadence ingest --account example --category RES --category COF
-beli-cadence ingest --account example --all-categories
 ```
 
-Only add `--live` to authorize a fetch. The default is restaurants only.
-Repeat `--category` to select restaurants (RES), coffee and tea (COF),
-bars (BAR), bakeries (BAK), or dessert (DES). With `--all-categories --live`
-the client discovers enabled categories on that account before fetching.
+Only add `--live` to authorize a fetch. By default, a live pull discovers and
+fetches all categories enabled on the account (same as `--all-categories`).
+To pull only specific categories, use `--category` once per category:
+restaurants (RES), coffee and tea (COF), bars (BAR), bakeries (BAK), or dessert (DES).
 See [snapshot scope and recovery](docs/snapshots.md).
 
 Alternatively, import an existing export. These commands are offline:

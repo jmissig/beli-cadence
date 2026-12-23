@@ -59,12 +59,12 @@ def parser() -> argparse.ArgumentParser:
         "--category",
         action="append",
         type=str.upper,
-        help="Repeat to include RES (default), COF, BAR, BAK or DES.",
+        help="Limit the pull to RES, COF, BAR, BAK or DES. Repeat for multiple categories.",
     )
     selection.add_argument(
         "--all-categories",
         action="store_true",
-        help="Discover and fetch enabled categories only with --live.",
+        help="Use all enabled categories (default). Discovery requires --live.",
     )
     db = commands.add_parser("db", help="Import or inspect local snapshots offline.")
     operations = db.add_subparsers(dest="action", required=True)

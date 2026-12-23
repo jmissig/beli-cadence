@@ -4,10 +4,11 @@
 
 `ingest --account LABEL` reports the request budget and local session state
 only. With `--live`, fetch identity and notes once each, plus one rankings
-and one bookmark read per selected category. Default RES: four reads.
-Repeated category flags are deduplicated. `--all-categories` adds one settings
-read and fetches only enabled categories (up to five; 13 reads total at most).
-An unknown or empty discovery result fails the pull. One token refresh
+and one bookmark read per selected category. By default (or with
+`--all-categories`), one settings read discovers the account's enabled
+categories (up to five; 13 reads total at most). An unknown or empty discovery
+result fails the pull. Explicit `--category` flags skip discovery and are
+deduplicated; `--category RES` takes four reads. One token refresh
 is allowed if required. No host discovery, retries, venue-specific requests
 or page traversal. Stop on HTTP errors, unexpected list envelopes, evidence
 of pagination or mismatched identity. No partial batches are published.

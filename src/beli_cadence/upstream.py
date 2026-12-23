@@ -117,10 +117,10 @@ def authenticate(email: str, password: str) -> tuple[str, dict]:
 
 
 def categories_for(selected: list[str] | None, discover: bool) -> list[str] | None:
-    if discover:
+    if discover or selected is None:
         return None
-    codes = list(dict.fromkeys(selected or ["RES"]))
-    if not set(codes) <= CATEGORY_NAMES.keys():
+    codes = list(dict.fromkeys(selected))
+    if not codes or not set(codes) <= CATEGORY_NAMES.keys():
         raise ValueError("Choose --category from: " + ", ".join(CATEGORY_NAMES))
     return codes
 
